@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --obsidian-deep: #050a14;
+    --obsidian-mid: #0a1326;
+    --gold-bright: #f6d58e;
+    --gold-mid: #d4a13e;
+    --gold-deep: #9e701c;
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #050a14;
+    color: #f8f9fc;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #050a14;
+    color: #f8f9fc;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(10, 19, 38, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(246, 213, 142, 0.16);
+  }
+
+  .glass-panel-strong {
+    background: rgba(10, 19, 38, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(246, 213, 142, 0.28);
+  }
+
+  .gold-text-gradient {
+    background: linear-gradient(110deg, #d4a13e 0%, #f6d58e 25%, #fff7db 45%, #e8bf63 65%, #9e701c 85%, #f6d58e 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: goldShimmer 5.5s linear infinite;
+  }
+
+  .architectural-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(246, 213, 142, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(246, 213, 142, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .architectural-grid-light {
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+@keyframes goldShimmer {
+  to {
+    background-position: 220% center;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #050a14;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f6d58e, #9e701c);
+  border-radius: 999px;
+}
+
+/* Custom Architectural Cursor */
+@media (pointer: fine) {
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 38px;
+    height: 38px;
+    border: 1.5px solid rgba(246, 213, 142, 0.8);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 0.3s var(--ease-expo),
+      height 0.3s var(--ease-expo),
+      background-color 0.3s ease,
+      border-color 0.3s ease;
+  }
+  .cursor-ring-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #050a14;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    white-space: nowrap;
+  }
+  .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    background: #f6d58e;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px rgba(246, 213, 142, 0.9);
+    transition: opacity 0.2s ease;
+  }
+  .cursor-ring.expanded {
+    width: 62px;
+    height: 62px;
+    background: rgba(246, 213, 142, 0.12);
+    border-color: #f6d58e;
+  }
+  .cursor-ring.drag-mode {
+    width: 82px;
+    height: 82px;
+    background: rgba(246, 213, 142, 0.92);
+    border-color: #fff6db;
+    box-shadow: 0 0 28px rgba(246, 213, 142, 0.55);
+  }
+  .cursor-ring.drag-mode .cursor-ring-label {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .cursor-dot.hidden-dot {
+    opacity: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .cursor-ring,
+  .cursor-dot {
+    display: none !important;
+  }
+}
+
+/* Marquee Ticker */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Magnetic CTA Diagonal Gold Sheen */
+@keyframes goldSheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+.btn-sheen-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.btn-sheen-sweep:hover::after {
+  animation: goldSheen 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Custom Range Slider */
+input[type='range'].gold-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(246, 213, 142, 0.22);
+  outline: none;
+}
+input[type='range'].gold-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff6db, #d4a13e);
+  border: 2px solid #050a14;
+  box-shadow: 0 0 14px rgba(246, 213, 142, 0.9);
+  cursor: pointer;
+}
