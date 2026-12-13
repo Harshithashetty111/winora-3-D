@@ -23,12 +23,12 @@ export const Footer: React.FC = () => {
             <Link
               to="/"
               aria-label="WINORA Home"
-              className="group flex h-10 sm:h-11 w-[95px] md:w-[125px] items-center focus:outline-none"
+              className="group relative flex h-12 sm:h-14 w-[95px] md:w-[125px] items-center overflow-hidden focus:outline-none"
             >
               <img
                 src="/images/NewLogo.png"
                 alt="WINORA - Designed for Spaces. Built for Life."
-                className="pointer-events-none relative -top-[7px] md:-top-[9px] w-full h-auto max-w-none object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                className="pointer-events-none w-full h-auto max-w-none -translate-y-[5%] object-contain transition-transform duration-300 group-hover:scale-[1.03]"
               />
             </Link>
             <p className="text-sm leading-relaxed text-slate-400 max-w-sm">
