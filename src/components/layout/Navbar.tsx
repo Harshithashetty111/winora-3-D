@@ -45,12 +45,12 @@ export const Navbar: React.FC = () => {
         <Link
           to="/"
           aria-label="WINORA Home"
-          className="group flex items-center gap-3 focus:outline-none"
+          className="group flex h-10 sm:h-11 w-[95px] md:w-[125px] items-center focus:outline-none"
         >
           <img
             src="/images/NewLogo.png"
             alt="WINORA - Designed for Spaces. Built for Life."
-            className="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+            className="pointer-events-none relative -top-[7px] md:-top-[9px] w-full h-auto max-w-none object-contain transition-transform duration-300 group-hover:scale-[1.03]"
           />
         </Link>
 
