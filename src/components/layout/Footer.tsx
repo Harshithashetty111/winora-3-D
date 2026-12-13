@@ -20,11 +20,15 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <Link to="/" aria-label="WINORA Home" className="inline-block">
+            <Link
+              to="/"
+              aria-label="WINORA Home"
+              className="group flex h-10 sm:h-11 w-[95px] md:w-[125px] items-center focus:outline-none"
+            >
               <img
                 src="/images/NewLogo.png"
                 alt="WINORA - Designed for Spaces. Built for Life."
-                className="h-12 w-auto object-contain"
+                className="pointer-events-none relative -top-[7px] md:-top-[9px] w-full h-auto max-w-none object-contain transition-transform duration-300 group-hover:scale-[1.03]"
               />
             </Link>
             <p className="text-sm leading-relaxed text-slate-400 max-w-sm">

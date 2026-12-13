@@ -2,3 +2,4 @@ node_modules/
 build/
 .gradle/
 *.tsbuildinfo
+src/main/resources/application-local.properties
