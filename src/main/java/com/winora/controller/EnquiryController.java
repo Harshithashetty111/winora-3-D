@@ -5,6 +5,8 @@ import com.winora.entity.Enquiry;
 import com.winora.repository.EnquiryRepository;
 import com.winora.service.EmailService;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +14,8 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/enquiries")
 public class EnquiryController {
+
+    private static final Logger logger = LoggerFactory.getLogger(EnquiryController.class);
 
     private final EnquiryRepository enquiryRepository;
     private final EmailService emailService;
@@ -28,10 +32,11 @@ public class EnquiryController {
     public ResponseEntity<Enquiry> saveEnquiry(
             @RequestBody Enquiry enquiry) {
 
-        // 1. Save enquiry into MySQL
         Enquiry savedEnquiry = enquiryRepository.save(enquiry);
 
-        // 2. Send email notification
+        logger.info("Enquiry saved successfully. ID: {}",
+                savedEnquiry.getId());
+
         try {
             emailService.sendEnquiryNotification(
                     savedEnquiry.getName(),
@@ -39,11 +44,14 @@ public class EnquiryController {
                     savedEnquiry.getPhone(),
                     savedEnquiry.getProduct(),
                     savedEnquiry.getDetails());
+
+            logger.info("Email notification sent successfully.");
+
         } catch (Exception e) {
-            System.err.println("Email notification failed: " + e.getMessage());
+            logger.error("Email notification failed for enquiry ID: {}",
+                    savedEnquiry.getId(), e);
         }
 
-        // 3. Return successful response
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(savedEnquiry);
